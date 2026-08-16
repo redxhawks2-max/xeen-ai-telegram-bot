@@ -1,0 +1,49 @@
+# ============================================================================
+#  ✨ Xeen AI — Render Blueprint (Web Service, Free tier)
+# ============================================================================
+#  IMPORTANT: This is a WEB SERVICE, not a Background Worker.
+#  The app runs a tiny HTTP health server (listening on $PORT) in a
+#  background thread while the Telegram bot polls in the main process.
+#
+#  Deploying:
+#    1. Push this repo to GitHub.
+#    2. In Render:  New → Blueprint  (or Web Service pointing at the repo).
+#    3. Fill in the secrets marked "sync: false" in the dashboard.
+#    4. Deploy. Build + start commands are configured below.
+# ============================================================================
+
+services:
+  - type: web
+    name: xeen-ai-telegram-bot
+    runtime: python
+    plan: free
+    buildCommand: pip install -r requirements.txt
+    startCommand: python bot.py
+    healthCheckPath: /
+    autoDeploy: true
+    envVars:
+      # --- Secrets: set these yourself in the Render dashboard ---
+      - key: TELEGRAM_BOT_TOKEN
+        sync: false
+      - key: GEMINI_API_KEY
+        sync: false
+      - key: GEMINI_MODEL
+        sync: false
+      - key: MIMO_API_KEY
+        sync: false
+      - key: MIMO_MODEL
+        sync: false
+      - key: ADMIN_ID
+        sync: false
+
+      # --- Non-secret defaults (can be changed in the dashboard) ---
+      - key: MIMO_BASE_URL
+        value: https://router.bynara.id/v1
+      - key: DEFAULT_MODEL
+        value: gemini
+      - key: MAX_HISTORY
+        value: "20"
+      - key: RATE_LIMIT_SECONDS
+        value: "1.5"
+
+      # Render injects PORT automatically; we honor it in bot.py.

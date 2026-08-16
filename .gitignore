@@ -1,0 +1,18 @@
+# ===== Secrets — never commit these =====
+.env
+.env.*
+!.env.example
+
+# ===== Databases =====
+*.db
+memory.db
+
+# ===== Python =====
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# ===== OS / editor / logs =====
+.DS_Store
+*.log
